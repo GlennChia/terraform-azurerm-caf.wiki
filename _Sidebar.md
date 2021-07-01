@@ -1,7 +1,7 @@
 # terraform-azurerm-caf wiki
 
 - Contributing
-  - [How to Contribute](https://github.com/GlennChia/terraform-azurerm-caf/wiki/How-to-Contribute)
+  - [How to Contribute](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Home)
   - [Installations Required](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Installations-Required)
       - [Onboarding to Azure Caf Framework](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Onboarding-to-Azure-CAF-framework)
       - [Rover Launchpad](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Setup-Launchpad)
