@@ -82,11 +82,6 @@ consumption_budgets = {
       # start_date = "2022-06-01T00:00:00Z"
     }
     notifications = {
-      default = {
-        enabled   = true
-        threshold = 90.0
-        operator  = "EqualTo"
-      }
       contact_group = {
         enabled   = true
         threshold = 90.0
@@ -119,7 +114,7 @@ consumption_budgets = {
 ```
 
 - Initialize a `monitor_action_groups` that has an object with the key `resource_group_alerts`
-- Reference the `resource_group_alerts` key in `contact_group` within `notifications`
+- Reference the `resource_group_alerts` key in `contact_group` within the `notifications` block
 
 **root**
 
@@ -134,7 +129,7 @@ module "consumption_budgets_resource_groups" {
 
   monitor_action_groups = try(module.monitor_action_groups, {})
   # truncated
-  settings        = each.value
+  settings = each.value
 }
 ```
 

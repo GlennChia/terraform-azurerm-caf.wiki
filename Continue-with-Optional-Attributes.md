@@ -10,11 +10,9 @@ Within a filter block, there are other nested blocks
 
 <img src="https://user-images.githubusercontent.com/31919569/123760947-e8d72b00-d8f3-11eb-8aa8-00ed4dae9f91.png" width="400"/>
 
-This example illustrates how to add a single filter block that could have multiple optional dimension blocks
+This example illustrates how to add a single `filter` block that could have multiple optional `dimension` blocks
 
-Start by implementing the optional `filter` block without handling the criteria for multiple optional dimension blocks
-
-Start by adding an example for the `filter` with a single dimension block in `examples/consumption_budget/100-consumption-budget-rg/configuration.tfvars`
+Start by implementing the optional `filter` block without handling the criteria for multiple optional dimension blocks. This means starting with a single `dimension` block in `examples/consumption_budget/100-consumption-budget-rg/configuration.tfvars`
 
 ```terraform
 filter = {
@@ -29,7 +27,7 @@ filter = {
 }
 ```
 
-Then in the resource, add a `dynamic` block to handle optional `filter`. This pattern is described in [Single optional block](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Single-Optional-Block). Essentially, this is handled by the `null` check and the feature flag that uses `[]`, and `[1]` conditionally
+Then in the resource, add a `dynamic` block to handle the optional `filter`. This pattern is described in [Single optional block](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Single-Optional-Block). Essentially, this is handled by the `null` check and the feature flag that uses `[]`, and `[1]` conditionally
 
 ```terraform
 dynamic "filter" {
@@ -50,7 +48,7 @@ dynamic "filter" {
 
 # Example: Add optional multiple dimension blocks
 
-Building on the previous example, first start by adding more dimensions to the examples in `examples/consumption_budget/100-consumption-budget-rg/configuration.tfvars`. In the snippet below, this `filter` block contains 2 dimensions, one that uses the given `name` that is part of the valid list in the Terraform registry documentation, `ResourceGroupName` and the other that uses the `resource_group_key` name to look up the resource group ID from an object of resource groups.
+Building on the previous example, first start by adding more `dimension` blocks to the examples in `examples/consumption_budget/100-consumption-budget-rg/configuration.tfvars`. In the snippet below, this `filter` block contains 2 dimensions. The first uses the given `name` that is part of the valid list in the Terraform registry documentation, `ResourceGroupName`. The second uses the `resource_group_key` name to look up the resource group ID from an object of resource groups.
 
 ```terraform
 filter = {
@@ -139,7 +137,7 @@ dynamic "filter" {
 
 - The `filter` block feature flag pattern remains the same since it is still a single optional block
 - The `dimension` block adopts a slightly different pattern. 2 `dynamic` blocks are declared to handle this since we want to condition on the `name` that is injected.
-- The first block handles the default case of using a valid `name` that is part of the Terraform registry documentation. This is done by first destructuring `var.settings.filter.dimensions` to get the key and value where `value.name` can be used to get the `name` attribute that was defined in `configuration.tfvars`
+- The first block handles the default case of using a valid `name` that is part of the Terraform registry documentation. This is done by first destructuring `var.settings.filter.dimensions` to get the key and value where `value.name` can be used to get the `name` attribute that was defined in `configuration.tfvars`. In this example, `value.name` translates to `ResourceGroupName`.
 - The second block handles the case where the `name` in `configuration.tfvars` was `resource_group_key`. Here it uses this name to reference the `id` attribute from the `resource_groups` variable that was passed into this resource.
 
 Repeat similar patterns for the `tag` and `not` blocks

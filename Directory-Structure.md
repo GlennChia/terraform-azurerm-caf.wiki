@@ -3,14 +3,13 @@ Using the example of `consumption_budget`, a module has the following simplified
 ```
 ├───.github
 │   └───workflows
-│       ├───master-100-testcases.json
-│       ├───master-standalone-tf13.yaml
-│       ├───master-standalone-tf14.yaml
-│       └───master-standalone-tf15.yaml
+│       └───standalone-scenarios.json
 ├───examples
-│   └───consumption_budget
-│       └───100-consumption-budget-rg
-|            └───configuration.tfvars
+│   |───consumption_budget
+│   |   └───100-consumption-budget-rg
+|   |        └───configuration.tfvars
+│   |───module.tf
+│   └───variables.tf
 ├───landingzones
 │   └───caf_example
 │       ├───module.tf
@@ -31,19 +30,15 @@ Using the example of `consumption_budget`, a module has the following simplified
 .github
 
 - These contain the files needed for automated tests via GitHub Actions.
-- Typically a path to the `configuration.tfvars` file is inserted into the 4 files above when one of the following is added:
+- Typically a path to the directory containing the `configuration.tfvars` file is inserted into the 4 files above when one of the following is added:
     - A new module is created that has a `.tfvars` file associated
     - Additional examples are added that have their own `.tfvars` file.
 
 examples
 
-- There are sub-directories that contain the `configuration.tfvars` file that injects variables into the `landingzones/caf_example/variables.tf` file
-
-landingzones/caf_example
-
-- Centralized module controls which other modules are created based on the variables ot receives from the respective `.tfvars` files
+- Contains directories that contain the `configuration.tfvars` file that injects variables into the `examples/variables.tf` file
 - `variables.tf` is where the variable (typically an object) is initialized. This variable name corresponds to how it was declared in the `.tfvars` file
-- `module.tf` is where the variable is injected and passed into the modules that the landingzone will initialize
+- `module.tf` is where variables are injected and passed into the modules that the landingzone will initialize. This is a centralized module that controls which other modules are created based on the variables it receives from the respective `.tfvars` files
 
 modules
 
@@ -60,7 +55,7 @@ consumption_budgets.tf
 
 main.tf
 
-- Where the providers are initialized. Typically at this level, the common pattern is to upgrade the version `azurerm`
+- Where the providers are initialized. Typically at this level, the common pattern is to upgrade the version of `azurerm`.
 
 locals.combined_objects.tf
 
@@ -68,4 +63,4 @@ locals.combined_objects.tf
 
 locals.tf
 
-- Its values are directly injected from `landingzones/caf_example/module.tf`
+- Its values are directly injected from `examples/module.tf`

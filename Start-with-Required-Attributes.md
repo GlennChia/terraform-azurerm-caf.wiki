@@ -17,14 +17,13 @@ The following structure shows all the files that are relevant for this feature. 
 ```
 ├───.github
 │   └───workflows
-│       ├───master-100-testcases.json
-│       ├───master-standalone-tf13.yaml
-│       ├───master-standalone-tf14.yaml
-│       └───master-standalone-tf15.yaml
+│       └───standalone-scenarios.json
 ├───examples
-│   └───consumption_budget
-│       └───100-consumption-budget-rg
-|            └───configuration.tfvars
+│   |───consumption_budget
+│   |   └───100-consumption-budget-rg
+|   |        └───configuration.tfvars
+│   |───module.tf
+│   └───variables.tf
 ├───landingzones
 │   └───caf_example
 │       ├───module.tf
@@ -91,11 +90,6 @@ consumption_budgets = {
       # start_date = "2022-06-01T00:00:00Z"
     }
     notifications = {
-      default = {
-        enabled   = true
-        threshold = 90.0
-        operator  = "EqualTo"
-      }
       contact_email = {
         enabled   = true
         threshold = 90.0
@@ -114,7 +108,7 @@ Notice that `contact_email` is added as an example although it is optional. This
 
 # Connect the files <a name="connections"></a>
 
-**landingzones/caf_example**
+**examples**
 
 variables.tf
 

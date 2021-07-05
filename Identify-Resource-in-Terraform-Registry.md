@@ -33,16 +33,16 @@ Start with the highest level attributes and identify keywords like `required` an
 
 <img src="https://user-images.githubusercontent.com/31919569/123760912-e07ef000-d8f3-11eb-9c2c-7c6ff1fcd8d2.png" width="400"/>
 
-Next, scan through the documentation and identify any potential errors. In the documentation for provider version, there was an error in the description for the `dimension` block as shown below. If such errors are identified, do make a PR to https://github.com/terraform-providers/terraform-provider-azurerm
+Next, scan through the documentation and identify any potential errors. In the documentation for provider version, there was an error in the description for the `dimension` block as shown below. If such errors are identified, do make a PR to the [terraform-provider-azurerm repository](https://github.com/terraform-providers/terraform-provider-azurerm).
 
 <img src="https://user-images.githubusercontent.com/31919569/123761087-0dcb9e00-d8f4-11eb-856e-e730776f27ed.png" width="400"/>
 
-Using this example, a PR was submitted at terraform-providers/terraform-provider-azurerm#12123
+Using this example, a PR was submitted at [terraform-provider-azurerm pr](https://github.com/terraform-providers/terraform-provider-azurerm/pull/12123)
 
-This resulted in an update to the documentation that fixes the error
+This resulted in an update to the documentation that fixes the error:
 
 <img src="https://user-images.githubusercontent.com/31919569/123761390-5b480b00-d8f4-11eb-98cc-b3b179addb4c.png" width="400"/>
 
-The update will only be released in later versions of the provider
+The update will only be released in later versions of the provider. In this example, it was released in version `2.63.0`:
 
 <img src="https://user-images.githubusercontent.com/31919569/123761689-a5c98780-d8f4-11eb-884a-08e48d6cd000.png" width="400"/>

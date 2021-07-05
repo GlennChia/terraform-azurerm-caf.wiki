@@ -1,4 +1,4 @@
-`azurecaf_name` is used to format the resource names and ensure that they are compliant with the Azure naming restrictions.
+`azurecaf_name` is used to format the resource names and ensure that they are compliant with the Azure naming restrictions. This provider also implements a set of methodologies for naming convention implementation including the default Microsoft Cloud Adoption Framework for Azure recommendations
 
 An example of a resource that uses it is the `aks` resource
 
@@ -38,4 +38,4 @@ terraform {
 
 # Adding a new definition for the azurecaf_name
 
-Sometimes the definition isn't defined especially if the resource was recently added by the `azurerm` provider. To add a definition refer to https://github.com/aztfmod/terraform-provider-azurecaf where there is a contributor guide that elaborates on how to add new definitions.
+Sometimes the definition isn't defined especially if the resource was recently added by the `azurerm` provider. To add a definition, refer to https://github.com/aztfmod/terraform-provider-azurecaf where there is a contributor guide that elaborates on how to add new definitions.

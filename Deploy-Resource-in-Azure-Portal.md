@@ -1,4 +1,4 @@
-Before automation, it is best to start with deploying the resources manually in the Azure portal. This gives you a better understanding about the attributes that the resource accepts, how long a deployment could take, and whether there are any resource dependencies.
+Before automation, it is best to start by deploying the resources manually in the Azure portal. This gives you a better understanding about the attributes that the resource accepts, how long a deployment could take, and whether there are any resource dependencies.
 
 # Example - consumption_budgets
 
