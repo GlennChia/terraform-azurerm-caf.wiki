@@ -1,6 +1,6 @@
 # terraform-azurerm-caf wiki
 
-- Contributing
+Contributing
   - [How to Contribute](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Home)
   - [Installations Required](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Installations-Required)
       - [Onboarding to Azure Caf Framework](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Onboarding-to-Azure-CAF-framework)
