@@ -7,3 +7,4 @@ This section uses a case study of adding a resource called `azurerm_consumption_
 5. [Implement other resources that are related](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Implement-Related-Resources)
 6. [Add the azurecaf_name](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Add-azurecaf-name)
 7. [Add the examples to the CI](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Add-Examples-to-CI)
+8. [Document the example](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Document-the-Example)

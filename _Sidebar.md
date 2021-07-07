@@ -23,3 +23,4 @@ Contributing
       - [Implement other resources that are related](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Implement-Related-Resources)
       - [Add the azurecaf_name](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Add-azurecaf-name)
       - [Add the examples to the CI](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Add-Examples-to-CI)
+      - [Document the example](https://github.com/GlennChia/terraform-azurerm-caf/wiki/Document-the-Example)
