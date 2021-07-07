@@ -3,9 +3,9 @@ The following installation steps have been tested on Windows 10.
 # Installation steps
 
 1. Install the following
-    - [Chocolaty](https://chocolatey.org/install)
+    - [Chocolatey](https://chocolatey.org/install)
     - [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
-2. With chocolaty, install
+2. With Chocolatey, install
     - [Docker Desktop](https://community.chocolatey.org/packages/docker-desktop)
     - [Visual Studio Code](https://community.chocolatey.org/packages/vscode)
 3. Install Ubuntu 20.04 from the Microsoft Store.

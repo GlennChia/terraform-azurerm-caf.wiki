@@ -24,10 +24,6 @@ The following structure shows all the files that are relevant for this feature. 
 |   |        └───configuration.tfvars
 │   |───module.tf
 │   └───variables.tf
-├───landingzones
-│   └───caf_example
-│       ├───module.tf
-│       └───variables.tf
 │───modules
 │   └───consumption_budget
 │       └───resource_group

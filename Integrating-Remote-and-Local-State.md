@@ -118,7 +118,7 @@ locals {
 
 ## variables.tf
 
-The remote objects is initialized here. This is how `locals.combined_objects.tf` can reference the local resource groups by using `var.remote_objects.resource_groups`. This variable has its values injected behind the scenes by the `caf_launchpad`
+The remote objects is initialized here. This is how `locals.combined_objects.tf` can reference the local resource groups by using `var.remote_objects.resource_groups`. This variable has its values injected behind the scenes by the `caf_launchpad` or landing zone.
 
 ```terraform
 variable "remote_objects" {

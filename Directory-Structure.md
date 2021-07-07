@@ -10,10 +10,6 @@ Using the example of `consumption_budget`, a module has the following simplified
 |   |        └───configuration.tfvars
 │   |───module.tf
 │   └───variables.tf
-├───landingzones
-│   └───caf_example
-│       ├───module.tf
-│       └───variables.tf
 │───modules
 │   └───consumption_budget
 │       └───resource_group
@@ -29,7 +25,7 @@ Using the example of `consumption_budget`, a module has the following simplified
 
 .github
 
-- These contain the files needed for automated tests via GitHub Actions.
+- Contains the files needed for automated tests via GitHub Actions.
 - Typically a path to the directory containing the `configuration.tfvars` file is inserted into the 4 files above when one of the following is added:
     - A new module is created that has a `.tfvars` file associated
     - Additional examples are added that have their own `.tfvars` file.

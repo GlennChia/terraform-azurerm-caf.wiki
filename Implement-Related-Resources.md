@@ -6,6 +6,7 @@ The steps to integrate are:
 
 1. [Implement monitor_action_group](#Implement)
 2. [Integrate with consumption budgets](#Integrate)
+3. [Commands to test implementation](#commands)
 
 # Implement monitor_action_group <a name="Implement"></a>
 
@@ -171,3 +172,34 @@ resource "azurerm_consumption_budget_resource_group" "this" {
 ```
 
 - Similar to the resource group pattern, it iterates through the `monitor_action_groups` and extracts the value that has a corresponding `key` that is part of the list of keys that was declared in `configuration.tfvars` and is referenced as `notification.value.contact_groups_keys` in this file. The `id` can then be extracted from this value.
+
+# Commands to test implementation <a name="commands"></a>
+
+You can run this example directly using Terraform or via rover:
+
+## With Terraform
+
+```bash
+#Login to your Azure subscription
+az login
+
+#Run the example
+cd /tf/caf/examples
+
+terraform init
+
+terraform [plan | apply | destroy] \
+  -var-file ./consumption_budget/102-consumption-budget-rg-alerts/configuration.tfvars
+```
+
+## With rover
+
+To test this deployment in the example landingzone, make sure the launchpad has been deployed first, then run the following command:
+
+```bash
+rover \
+  -lz /tf/caf/examples \
+  -var-folder  /tf/caf/examples/consumption_budget/102-consumption-budget-rg-alerts/ \
+  -level level1 \
+  -a [plan | apply | destroy]
+```
